@@ -182,10 +182,13 @@ narrow screens); list sections use an icon for a bullet (GitHub / globe, file, t
 Icons live in `cv/icons.json` (Simple Icons CC0 filled, Lucide ISC outline with `line: true`), shared by the page and
 `cv.typ`; most were copied out of `index.html`. The email is stored only as `["user", "domain"]` in `cv.json` and
 joined by JS (and Typst), so the address isn't in the HTML or JSON for simple scrapers.
-A `note` (awards, teaching, service) or an experience entry's bullets can have `links: {"words in the text": url}` (e.g. Metamarkets → Druid); `linkify()` in both files splits the
+JSON has no comments, so an entry's `not_shown` list (`what`, `url`, `reason`) keeps something we chose to leave off
+and why (e.g. a dissertation that thanks Barret only as a friend), so nobody adds it later by mistake; nothing renders it.
+A `note` (awards, teaching, service), an experience entry's bullets, or an education entry's notes can have `links: {"words in the text": url}` (e.g. Metamarkets → Druid); `linkify()` in both files splits the
 text around each phrase's first match and links it, so a phrase inside an earlier linked one isn't matched twice.
 Its "CV (PDF)" and "Resume (PDF)" links open in a new tab. `cv/resume.typ` is the one-page resume
-(`cv/resume_barret_schloerke.pdf`): the same data cut down (full bullets for the two current roles, one for the rest except the internship,
+(`cv/resume_barret_schloerke.pdf`): the same data cut down (full bullets for the two current roles, one for the rest except the internship
+and any experience entry with `"resume": false` (freelance),
 top 8 maintained / authored repos, talk / video / post counts, a few awards; no tagline, no role on package rows,
 and only email / website / GitHub / LinkedIn for contacts). It asserts it is one page, so
 `make cv` fails if new content pushes it over. `cv/style.typ` holds what both PDFs share (colors, page and text
@@ -230,3 +233,6 @@ The page also fetches the hand-written `cv/cv.json`, so the CV and the home page
 - `research` → the "Earlier work" table under Other repos: projects from before PRs were common, so they
   never reach `MIN_PRS`. Icon (GitHub if the `url` is on github.com, else a globe), name with its `about`,
   `org`, and years (from `start` / `end`).
+- `projects` → the "Side projects" table after it, and a "Side projects" section in the CV page and PDF (not the resume):
+  unpaid favors and hobby work, same fields as `research` but `url` may be null (no icon, plain name) and the
+  name is plain text, not `<code>`. Paid side work goes in the "Freelance Developer" experience entry instead.

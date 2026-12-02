@@ -20,7 +20,7 @@
 == Education
 #for e in cv.education {
   row([*#maybe-link(e.at("url", default: none), e.degree)*, #e.org #dim[· #e.place]], years(e.start, e.end),
-    below: if e.notes.len() > 0 { list(..e.notes) })
+    below: if e.notes.len() > 0 { list(..e.notes.map(n => linkify(n, e.at("links", default: (:))))) })
 }
 
 == Open source software
@@ -36,6 +36,11 @@
 == Earlier research software
 #for r in cv.research {
   row([#link(r.url, raw(r.name)), #r.org #dim[· #r.about]], years(r.start, r.end))
+}
+
+== Side projects
+#for r in cv.projects {
+  row([#maybe-link(r.url, r.name), #r.org #dim[· #r.about]], years(r.start, r.end))
 }
 
 == Publications

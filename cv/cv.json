@@ -15,7 +15,9 @@
     {
       "degree": "PhD, Statistics", "org": "Purdue University", "place": "West Lafayette, IN",
       "start": "2013-01", "end": "2017-12", "url": "http://thesis.schloerke.com",
-      "notes": ["Advisors: William Cleveland and Ryan Hafen. Emphasis: large data visualization.", "National Science Foundation Graduate Research Fellow (2012 – 2017)."]
+      "notes": ["Advisors: William Cleveland and Ryan Hafen. Emphasis: large data visualization.", "National Science Foundation Graduate Research Fellow (2012 – 2017).", "Helped fellow students speed up simulations and run parallel code (thanked in the dissertations of Ningning Chen, 2015, and Kelly-Ann Dixon Hamil, 2017)."],
+      "links": {"Ningning Chen": "https://docs.lib.purdue.edu/open_access_dissertations/1101", "Kelly-Ann Dixon Hamil": "https://docs.lib.purdue.edu/open_access_dissertations/1541"},
+      "not_shown": [{"what": "Thanked in Guilherme Gomes's dissertation (2019)", "url": "https://doi.org/10.25394/PGS.11324075.v1", "reason": "The thanks is for friendship (rides, homework parties, settling into the US), not technical work."}]
     },
     {"degree": "MS, Mathematical Statistics", "org": "Purdue University", "place": "West Lafayette, IN", "start": "2013-01", "end": "2014-12", "notes": []},
     {"degree": "PhD program, Statistics", "org": "Rice University", "place": "Houston, TX", "start": "2012-08", "end": "2012-12", "notes": ["Advisor: Hadley Wickham."]},
@@ -65,6 +67,15 @@
       ]
     },
     {
+      "role": "Freelance Developer", "org": "Self-employed", "place": "Remote", "start": "2010-01", "end": "2026-02", "resume": false,
+      "links": {"Withum": "https://www.withum.com"},
+      "bullets": [
+        "Built and hosted a check-in system for Iowa State student events: Greek Week each year from 2010 to 2015, plus Homecoming, UpTillDawn, and the Blood Drive. Card readers swiped student IDs to speed up check-in, sustaining one check-in every 1.5 seconds for 3 hours across several machines on campus.",
+        "Taught an in-person R session to Withum's accounting audit team (under 10 people), loading and summarizing their own billing exports (2021).",
+        "Built a fantasy football league's ESPN history dashboard (league records back to 2011, from ESPN's fantasy API) and a Shiny draft-day app that ranks players and tracks picks for all 10 teams (2023 – 2026)."
+      ]
+    },
+    {
       "role": "Data Scientist Intern", "org": "Novartis Pharmaceutical R&D", "place": "Basel, Switzerland", "start": "2008-05", "end": "2008-08",
       "bullets": [
         "Equipped management with a live view of employee availability by building a Gantt chart tool.",
@@ -106,6 +117,11 @@
     {"name": "tourr", "about": "Geodesic interpolation and basis generation for tour methods in R.", "org": "Iowa State University", "start": "2009-08", "end": "2009-12", "url": "https://github.com/ggobi/tourr"},
     {"name": "DescribeDisplay", "about": "Publication-quality R graphics from GGobi plots.", "org": "Iowa State University", "start": "2009-08", "end": "2009-12", "url": "https://github.com/ggobi/DescribeDisplay"},
     {"name": "geozoo", "about": "Library of high-dimensional geometric objects, including the new Hyper Ring Torus.", "org": "Iowa State University", "start": "2007-01", "end": "2007-12", "url": "https://schloerke.github.io/geozoo/"}
+  ],
+  "projects": [
+    {"name": "Open Fracture Complication Risk", "about": "Shinylive app showing infection and nonunion rates by fracture type, grown out of an earlier femur fracture analysis with Nathan O'Hara.", "org": "University of Maryland", "start": "2024-01", "end": "2024-07", "url": "https://nathan-ohara.github.io/ShinySSI/"},
+    {"name": "Distal biceps repair analysis", "about": "Statistics for David Stockton's study comparing single- and double-incision repairs.", "org": "J. Shoulder and Elbow Surgery", "start": "2019-01", "end": "2019-07", "url": "https://doi.org/10.1016/j.jse.2019.07.041"},
+    {"name": "Dub H Dance Sorter", "about": "Sorts the club's dancers into dance groups and tracks attendance.", "org": "Iowa State Hip Hop club", "start": "2012-07", "end": "2017-09", "url": null}
   ],
   "service": [
     {"role": "President", "org": "Statistics Graduate Student Office, Purdue University", "start": "2016-08", "end": "2017-04", "note": "Ran a town hall, a graduate student mentor program, and an esteemed speaker event with Arthur Dempster."},
