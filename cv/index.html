@@ -169,7 +169,7 @@
           <p class="sub">${esc(e.place)}</p>${bullets(e.bullets, e.links)}</div>`).join("")),
         section("Education", cv.education.map((e) => `<div class="entry">
           ${head(`<strong>${link(e.degree, e.url)}</strong>, ${esc(e.org)}`, years(e.start, e.end))}
-          <p class="sub">${esc(e.place)}</p>${bullets(e.notes)}</div>`).join("")),
+          <p class="sub">${esc(e.place)}</p>${bullets(e.notes, e.links)}</div>`).join("")),
         section("Open source software", `<p class="sub">${summary.merged_prs.toLocaleString("en-US")} merged pull requests across ${summary.repos} GitHub repositories, and ${summary.reviewed_prs.toLocaleString("en-US")} reviews of others' pull requests, since ${Math.min(...summary.years)}. Packages I maintain or author, by merged PRs:</p>` +
           list(lead, "github", (r) => `
             <code>${link(r.name, `https://github.com/${r.repo}`)}</code> <span class="about">${esc(r.langs.join(", "))} · ${esc(r.role)} · ${r.prs} PRs</span>
@@ -177,6 +177,8 @@
             ${r.epics.length ? `<ul class="epics">${r.epics.map((e) => `<li>${r.langs.length > 1 ? `${e.lang}: ` : ""}${esc(e.title)} (${years(e.start, e.end)}): ${esc(e.about)}</li>`).join("")}</ul>` : ""}`) +
           `<p class="sub">Also contributed to: ${contrib.map((r) => link(r.name, `https://github.com/${r.repo}`)).join(", ")}.</p>`),
         section("Earlier research software", list(cv.research, (r) => siteIcon(r.url), (r) => `${head(`<code>${link(r.name, r.url)}</code>, ${esc(r.org)}`, years(r.start, r.end))}
+          <span class="about">${esc(r.about)}</span>`)),
+        section("Side projects", list(cv.projects, (r) => (r.url ? siteIcon(r.url) : "users"), (r) => `${head(`<strong>${link(r.name, r.url)}</strong>, ${esc(r.org)}`, years(r.start, r.end))}
           <span class="about">${esc(r.about)}</span>`)),
         section("Publications", list(cv.publications, "file", (p) =>
           `${esc(p.authors).replace("Schloerke, B.", "<strong>Schloerke, B.</strong>").replace("B. Schloerke", "<strong>B. Schloerke</strong>")} (${p.year}). ${link(p.title, p.url)}. <i>${esc(p.venue)}</i>.`)),

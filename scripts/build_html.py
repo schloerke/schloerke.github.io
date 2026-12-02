@@ -52,6 +52,9 @@ rows = {
               for r in read("data/other.json")],
     "earlier": [row(td(), name(r["url"], r["name"], r["about"]), td(escape(r["org"]), "venue"), date(r["start"]))
                 for r in cv["research"]],
+    "projects": [row(td(), td(f"{link(r['url'], r['name'])}{about(r['about'])}", "name"), td(escape(r["org"]), "venue"),
+                     date(r["start"]))
+                 for r in cv["projects"]],
     "talks-list": [row(td(), td(link(t.get("url") or (t.get("repo") and gh(t["repo"])), t["title"])), venue(t), date(t["date"]))
                    for t in read("data/talks.json")],
     "videos-list": [row(td(), td(link(v["url"], v["title"])), venue(v), date(v["date"]))

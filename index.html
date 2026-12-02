@@ -397,6 +397,21 @@
 <tr><td></td><td class="name"><code><a href="https://schloerke.github.io/geozoo/">geozoo</a></code><span class="about">Library of high-dimensional geometric objects, including the new Hyper Ring Torus.</span></td><td class="venue">Iowa State University</td><td class="date"><time datetime="2007-01">2007-01</time></td></tr>
         </tbody>
       </table>
+
+      <h2 id="projects-h">Side projects</h2>
+      <table id="projects" class="dated" aria-labelledby="projects-h">
+        <thead><tr>
+          <th><span class="visually-hidden">Links</span></th>
+          <th>Project</th>
+          <th class="venue">Where</th>
+          <th class="date">Years</th>
+        </tr></thead>
+        <tbody>
+<tr><td></td><td class="name"><a href="https://nathan-ohara.github.io/ShinySSI/">Open Fracture Complication Risk</a><span class="about">Shinylive app showing infection and nonunion rates by fracture type, grown out of an earlier femur fracture analysis with Nathan O&#x27;Hara.</span></td><td class="venue">University of Maryland</td><td class="date"><time datetime="2024-01">2024-01</time></td></tr>
+<tr><td></td><td class="name"><a href="https://doi.org/10.1016/j.jse.2019.07.041">Distal biceps repair analysis</a><span class="about">Statistics for David Stockton&#x27;s study comparing single- and double-incision repairs.</span></td><td class="venue">J. Shoulder and Elbow Surgery</td><td class="date"><time datetime="2019-01">2019-01</time></td></tr>
+<tr><td></td><td class="name">Dub H Dance Sorter<span class="about">Sorts the club&#x27;s dancers into dance groups and tracks attendance.</span></td><td class="venue">Iowa State Hip Hop club</td><td class="date"><time datetime="2012-07">2012-07</time></td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="talks" aria-labelledby="talks-h">
@@ -967,20 +982,22 @@
       }
     }
 
-    function earlier(list) {
-      document.querySelector("#earlier tbody").replaceChildren();
+    // earlier work (repo names as code) and side projects (plain names, url may be null)
+    function earlier(list, id = "earlier", code = true) {
+      const tbody = document.querySelector(`#${id} tbody`);
+      tbody.replaceChildren();
       for (const r of list) {
-        const gh = r.url.startsWith("https://github.com/");
+        const gh = r.url?.startsWith("https://github.com/");
         const links = el("td", { class: "repo-links" });
-        links.append(gh ? iconLink(r.url, `GitHub: ${r.url.slice(19)}`, ICONS.github) : iconLink(r.url, "Website", ICONS.globe, "line"));
+        if (r.url) links.append(gh ? iconLink(r.url, `GitHub: ${r.url.slice(19)}`, ICONS.github) : iconLink(r.url, "Website", ICONS.globe, "line"));
         const name = el("td", { class: "name" });
-        name.append(el("code", {}, r.name), el("span", { class: "about" }, r.about));
+        name.append(code ? el("code", {}, r.name) : el("span", {}, r.name), el("span", { class: "about" }, r.about));
         const [y0, y1] = [r.start.slice(0, 4), r.end.slice(0, 4)];
         const date = el("td", { class: "date" });
         date.append(el("time", { datetime: r.start }, y0 === y1 ? y0 : `${y0}–${y1}`));
         const tr = el("tr");
         tr.append(links, name, el("td", { class: "venue" }, r.org), date);
-        document.querySelector("#earlier tbody").append(tr);
+        tbody.append(tr);
       }
     }
 
@@ -996,7 +1013,7 @@
     load("other").then(other);
     Promise.all([load("videos"), load("talks")]).then(([v, t]) => { talks(t); videos(v, t); });
     load("posts").then(posts);
-    fetch("cv/cv.json").then((r) => r.json()).then(({ publications, research }) => { papers(publications); earlier(research); });
+    fetch("cv/cv.json").then((r) => r.json()).then(({ publications, research, projects }) => { papers(publications); earlier(research); earlier(projects, "projects", false); });
   </script>
 </body>
 </html>
