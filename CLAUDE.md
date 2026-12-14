@@ -37,8 +37,8 @@ Each file puts one list item or top-level key per line (`dump()`), so a changed 
   The account-wide searches add `is:public` (per-repo ones only hit public repos already): a local run uses your own token, which also sees private repos, and their names
   must stay off the site (the nightly run's Actions token only sees public ones).
   The package / other tables still count merged PRs from every year.
-- `merged_prs.json`: `{year: {repo: merged PRs}}` from GitHub search, one query per year
-  (search caps results at 1000). The page doesn't read it; it is a cache so each run only
+- `merged_prs.json`: `{year: {repo: merged PRs}}` from GitHub search, one query per month
+  (search caps results at 1000, and 2026 alone passed it). The page doesn't read it; it is a cache so each run only
   searches this year and last year. Delete it to refetch every year (e.g. a repo went private).
 - `packages.json`: repos with ≥ `MIN_PRS` merged PRs that contain an R package (`DESCRIPTION`,
   `pkg-r/DESCRIPTION`), a Python package (`pyproject.toml`, `pkg-py/pyproject.toml`, `setup.cfg`),
@@ -157,6 +157,7 @@ make data-packages                # rebuild one section; also data-prs, data-oth
 make data ONLY="packages other"   # rebuild several sections in one run
 make html                         # rewrite index.html's static table rows from data/ and cv/cv.json
 make cv                           # build cv/cv_barret_schloerke.pdf and cv/resume_barret_schloerke.pdf with typst 0.13.1 (the nightly workflow rebuilds it weekly)
+make test                         # unit tests for scripts/build_data.py (scripts/test_*.py)
 make serve                        # preview at http://localhost:8000 (override with PORT=...); scripts/serve.py sends Cache-Control: no-store
 ```
 
