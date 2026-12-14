@@ -490,7 +490,12 @@ def venue(text, year):
 
 def youtube(url):
     """A video not on opensource.posit.co: date, title, length, and views from its YouTube watch page."""
-    page = fetch(url, raw=True) or ""
+    try:
+        page = fetch(url, raw=True) or ""
+    except urllib.error.HTTPError as e:
+        if e.code != 429:
+            raise
+        page = ""  # rate limited: keep the committed video, like the bot-check page below
     # ponytail: scrapes the page's embedded player JSON; use the YouTube Data API if this breaks
     get = lambda k: json.loads(re.search(rf'"{k}":("[^"]*")', page).group(1))
     try:

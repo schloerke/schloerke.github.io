@@ -79,5 +79,20 @@ class RateLimit(unittest.TestCase):
         self.assertGreater(self.retry_wait({"x-ratelimit-remaining": "0", "x-ratelimit-reset": reset}), 90)
 
 
+class YouTube(unittest.TestCase):
+    def test_rate_limit_keeps_committed_video(self):
+        ns = load()
+        url = "https://www.youtube.com/watch?v=x"
+        saved = {"url": url, "title": "Saved"}
+
+        def fetch(u, raw=False):
+            raise http_error(429, {})
+
+        ns["fetch"] = fetch
+        ns["read"] = lambda name: [{"video": saved}]
+        with mock.patch.object(ns["sys"], "stderr"):
+            self.assertEqual(ns["youtube"](url), saved)
+
+
 if __name__ == "__main__":
     unittest.main()

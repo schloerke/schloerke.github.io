@@ -114,7 +114,7 @@ Each file puts one list item or top-level key per line (`dump()`), so a changed 
   (shinydevseries → 3 episodes), or a hand-written video dict for one hosted elsewhere (the Fields Institute archive), whose
   `minutes` / `views` can be null and whose `note` goes in the tooltip. A comment under `TALK_VIDEO` lists the talks
   known to have no public recording, so nobody goes looking again. Its date, title, length, and views are scraped from the
-  watch page's embedded JSON (no API key). GitHub's runners often get a bot-check page instead, so then the committed
+  watch page's embedded JSON (no API key). GitHub's runners often get a bot-check page or a 429 (rate limit) instead, so then the committed
   `talks.json` video is kept (with a warning). The page shows it as the talk row's film icon (Lucide, ISC),
   and the Videos summary count still includes it.
   Videos and blog posts are tables laid out like the talks table (class `dated`, shared `venueCell` / `dateCell`):
