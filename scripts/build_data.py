@@ -194,13 +194,22 @@ def fetch(url, body=None, auth=False, raw=False):
         raise
 
 
+def rate_limit_wait(headers):
+    """Seconds to wait before retrying a rate-limited GitHub call (GitHub's documented order)."""
+    if wait := headers.get("retry-after"):
+        return int(wait) + 1
+    if headers.get("x-ratelimit-remaining") == "0" and (reset := headers.get("x-ratelimit-reset")):
+        return max(int(reset) - time.time(), 0) + 1
+    return 60  # secondary limit with no hint: wait at least a minute
+
+
 def gh(path):
     try:
         return fetch(f"https://api.github.com/{path}", auth=True)
     except urllib.error.HTTPError as e:
-        if e.code not in (403, 429) or not (reset := e.headers.get("x-ratelimit-reset")):
+        if e.code not in (403, 429):
             raise
-        time.sleep(max(int(reset) - time.time(), 0) + 1)  # rate limited: wait for the window
+        time.sleep(rate_limit_wait(e.headers))
         return fetch(f"https://api.github.com/{path}", auth=True)
 
 
@@ -261,9 +270,13 @@ def merged_pr_counts():
     for year in range(2010, this + 1):
         if year < this - 1 and str(year) in by_year:
             continue
-        # search caps at 1000 results, so query one year at a time
-        q = f"author:{USER}+type:pr+is:public+is:merged+merged:{year}-01-01..{year}-12-31"
-        by_year[str(year)] = dict(Counter(i["repository_url"].split("/repos/")[1] for i in search(q)))
+        # search caps at 1000 results (2026 passed it), so query one month at a time
+        counts = Counter()
+        for month in range(1, 13):
+            last = (dt.date(year + month // 12, month % 12 + 1, 1) - dt.timedelta(days=1)).day
+            q = f"author:{USER}+type:pr+is:public+is:merged+merged:{year}-{month:02}-01..{year}-{month:02}-{last}"
+            counts.update(i["repository_url"].split("/repos/")[1] for i in search(q))
+        by_year[str(year)] = dict(counts)
     return by_year
 
 

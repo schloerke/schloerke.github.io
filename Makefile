@@ -1,4 +1,4 @@
-.PHONY: help cv data html data-prs data-packages data-other data-talks data-contributions serve
+.PHONY: help cv data html test data-prs data-packages data-other data-talks data-contributions serve
 
 PORT ?= 8000
 GITHUB_TOKEN ?= $(shell gh auth token 2>/dev/null)
@@ -29,6 +29,9 @@ data-contributions: ## Rebuild contribution calendars
 cv: ## Build the CV and one-page resume PDFs in cv/ from cv/cv.json and data/ (needs typst)
 	typst compile --root . --ignore-system-fonts --font-path cv/fonts cv/cv.typ cv/cv_barret_schloerke.pdf
 	typst compile --root . --ignore-system-fonts --font-path cv/fonts cv/resume.typ cv/resume_barret_schloerke.pdf
+
+test: ## Run the unit tests for scripts/build_data.py
+	uv run python -m unittest discover -s scripts -p 'test_*.py'
 
 serve: ## Preview the site at http://localhost:$PORT (default 8000)
 	uv run scripts/serve.py $(PORT)
