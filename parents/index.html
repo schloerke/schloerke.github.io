@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Places to eat</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Groups nearby pins into one numbered circle; same-building pins fan out on click. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+    integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+    integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+  <script>
+    if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+  </script>
+  <style>
+    /* Same colors and type as ../index.html; contrast notes live there. */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fafaf7, #1a1a19);
+      --text: light-dark(#0b0b0b, #ecebe6);
+      --text-2: light-dark(#52514e, #c3c2b7);
+      --muted: light-dark(#5f5e59, #a3a299);
+      --rule: light-dark(#dddcd6, #333331);
+      --accent: light-dark(#174e9c, #8ab8f2);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto; max-width: 42rem; padding: 4rem 1.25rem 3rem;
+      background: var(--bg); color: var(--text);
+      font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    #theme { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.1rem; color: var(--text-2); }
+    /* Full window width less a 2rem gutter each side (room to scroll the page),
+       at the 632 × 352 shape it had in the 42rem column. */
+    #map {
+      width: calc(100vw - 4rem); margin: 1.5rem 0 1.5rem calc(50% - 50vw + 2rem);
+      aspect-ratio: 632 / 352; border: 1px solid var(--rule); border-radius: 6px;
+    }
+    #map a { color: #174e9c; }  /* popups stay light in dark mode */
+    /* Cluster circle: the accent blue with white text (8.9:1). */
+    .cluster {
+      display: grid; place-items: center; border-radius: 50%;
+      background: #174e9c; color: #fff; font: 600 15px/1 system-ui, sans-serif;
+      border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4);
+    }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-weight: 500; color: var(--muted); font-size: .85rem; padding: 0 1rem .35rem 0; }
+    td { padding: .45rem 1rem .45rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
+    .street { display: block; color: var(--muted); font-size: .85rem; }
+    .note { color: var(--text-2); }
+  </style>
+</head>
+<body>
+  <button id="theme" type="button" aria-label="Theme: system">◐</button>
+  <h1>Places to eat</h1>
+  <p>Restaurants near me that we like. Click a name to open it in Google Maps for hours, the menu, and directions.</p>
+  <p id="list"><a href="https://maps.app.goo.gl/cuupXSkm871YRgEdA">Open the whole list in Google Maps</a></p>
+
+  <div id="map" role="region" aria-label="Map of the restaurants"></div>
+
+  <table>
+    <thead><tr><th scope="col">Restaurant</th><th scope="col">Notes</th><th scope="col">Town</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    const themeBtn = document.getElementById("theme");
+    const themes = { "": ["◐", "system"], light: ["☀", "light"], dark: ["☾", "dark"] };
+    const showTheme = (t) => {
+      themeBtn.textContent = themes[t][0];
+      themeBtn.setAttribute("aria-label", `Theme: ${themes[t][1]}`);
+    };
+    showTheme(localStorage.theme || "");
+    themeBtn.addEventListener("click", () => {
+      const next = { "": "light", light: "dark", dark: "" }[localStorage.theme || ""];
+      if (next) localStorage.theme = document.documentElement.dataset.theme = next;
+      else { localStorage.removeItem("theme"); delete document.documentElement.dataset.theme; }
+      showTheme(next);
+    });
+
+    // Build nodes, never innerHTML, so data can't inject markup.
+    const el = (tag, props = {}, ...kids) => {
+      const n = Object.assign(document.createElement(tag), props);
+      n.append(...kids.flat().filter(Boolean));
+      return n;
+    };
+
+    (async () => {
+      const rows = document.getElementById("rows");
+      let data;
+      try {
+        data = await (await fetch("places.json", { cache: "no-cache" })).json();
+      } catch {
+        rows.append(el("tr", {}, el("td", { colSpan: 3 }, "Couldn't load the list. Use the Google Maps link above.")));
+        return;
+      }
+      const places = data.places.toSorted((a, b) => a.town.localeCompare(b.town) || a.name.localeCompare(b.name));
+      rows.replaceChildren(...places.map((p) => el("tr", {},
+        el("td", {}, el("a", { href: p.url }, p.name), el("span", { className: "street" }, p.street)),
+        el("td", { className: "note" }, p.note),
+        el("td", {}, p.town))));
+
+      if (!window.L) return document.getElementById("map").remove();  // Leaflet blocked: the table still works
+      const map = L.map("map", { scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+      const markers = places.map((p) => L.marker([p.lat, p.lng], { alt: p.name, title: p.name })
+        .bindPopup(el("div", {}, el("strong", {}, p.name), el("br"), p.note && [p.note, el("br")],
+          p.address, el("br"), el("a", { href: p.url }, "Open in Google Maps"))));
+      // Clusters show their count; screen readers hear the names. Click (or Enter) zooms in,
+      // or fans the pins out when they share a building.
+      const group = L.markerClusterGroup
+        ? L.markerClusterGroup({
+          maxClusterRadius: 40,
+          showCoverageOnHover: false,
+          iconCreateFunction: (c) => {
+            const names = c.getAllChildMarkers().map((m) => m.options.title).sort();
+            return L.divIcon({
+              className: "cluster", iconSize: [36, 36],
+              html: el("span", {}, el("span", { ariaHidden: "true" }, String(names.length)),
+                el("span", { className: "vh" }, `${names.length} restaurants: ${names.join(", ")}`)),
+            });
+          },
+        })
+        : L.featureGroup();  // plugin blocked: plain pins
+      group.addLayers ? group.addLayers(markers) : markers.forEach((m) => group.addLayer(m));
+      map.addLayer(group);
+      map.fitBounds(L.featureGroup(markers).getBounds().pad(0.05));
+    })();
+  </script>
+</body>
+</html>
