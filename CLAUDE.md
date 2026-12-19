@@ -145,7 +145,7 @@ rather than in the browser. `main` has a repository ruleset ("main: CV builds") 
 check, and the repo allows auto-merge. Its one bypass is a deploy key: `data.yml` checks out with the
 `DATA_DEPLOY_KEY` secret (a write deploy key) so its direct pushes to `main` get through; a personal repo's ruleset
 can't list the GitHub Actions app as a bypass. `.github/workflows/data.yml` runs `make data` nightly and commits
-`data/` and `index.html` (and, on Mondays, `cv/cv_barret_schloerke.pdf`). Its `keepalive` job re-enables the workflow via the API each run, because GitHub
+`data/` and `index.html` (and, on Mondays, `cv/cv_barret_schloerke.pdf` and `parents/places.json`). Its `keepalive` job re-enables the workflow via the API each run, because GitHub
 disables scheduled workflows after 60 days without non-bot activity. The job fails after a
 hard-coded date on purpose; bump it yearly.
 
@@ -157,6 +157,7 @@ make data-packages                # rebuild one section; also data-prs, data-oth
 make data ONLY="packages other"   # rebuild several sections in one run
 make html                         # rewrite index.html's static table rows from data/ and cv/cv.json
 make cv                           # build cv/cv_barret_schloerke.pdf and cv/resume_barret_schloerke.pdf with typst 0.13.1 (the nightly workflow rebuilds it weekly)
+make parents                      # refresh parents/places.json from the Google Maps list
 make test                         # unit tests for scripts/build_data.py (scripts/test_*.py)
 make serve                        # preview at http://localhost:8000 (override with PORT=...); scripts/serve.py sends Cache-Control: no-store
 ```
@@ -220,6 +221,18 @@ working (password changed) is cleared. `#<recipe-slug>` shows one recipe. The pa
 button from `index.html`; keep them in sync. Test locally against the committed file with the real password.
 Never write a local build of `data/dinner-hub.enc.json`: it holds the real data, and one encrypted with a test
 password would publish it if committed. Only dinner-hub's workflow writes that file. Before it exists the page says "No meal data yet."
+
+## Parents (`parents/`)
+
+`parents/index.html` (schloerke.com/parents/, `noindex`, not linked from any page) shows restaurants near Barret
+for Barret's parents: a Leaflet 1.9.4 map (unpkg with SRI hashes, OpenStreetMap tiles; full window width less a 2rem gutter, fixed aspect ratio; Leaflet.markercluster 1.5.3 merges pins within 40px into a numbered circle whose hidden text lists the names) and a table (name linking to
+Google Maps by `cid`, street, notes, town). Its data, `parents/places.json`, comes from the shared Google Maps list
+"Parents dinner" via `scripts/build_parents.py` (`make parents`; the nightly workflow runs it on Mondays, UTC, and on any manual run). Google has no API for
+saved lists, so the script reads the Maps web app's `entitylist/getlist` JSON; if that shape changes, the script
+exits with an error and keeps the committed file; in the workflow that is only a warning, so the rest of the data still commits. The Notes column shows each place's note from the Google list (e.g. "Steak").
+To research notes for new places (cuisine, price, "good for"), use the `restaurant-notes` skill
+(`.claude/skills/restaurant-notes/SKILL.md`): notes are pasted into the Google list by hand, then `make parents`.
+The page copies the colors and theme button from `index.html`; keep them in sync.
 
 ## Hand-edited content
 

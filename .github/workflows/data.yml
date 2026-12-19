@@ -23,25 +23,32 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Rebuild the CV and resume PDFs weekly (Mondays, UTC) or on a manual run. Same typst as local builds
-      # and only the fonts in cv/fonts, so the bytes change only when the content does; with
-      # rounded counts, most weeks nothing is committed. (typst version: also in cv.yml)
-      - id: cv
+      # Weekly steps (Mondays, UTC) or on a manual run.
+      - id: weekly
         run: |
           if [[ "${{ github.event_name }}" == workflow_dispatch || "$(date -u +%u)" == 1 ]]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.cv.outputs.build
+
+      # Rebuild the CV and resume PDFs. Same typst as local builds
+      # and only the fonts in cv/fonts, so the bytes change only when the content does; with
+      # rounded counts, most weeks nothing is committed. (typst version: also in cv.yml)
+      - if: steps.weekly.outputs.run
         uses: typst-community/setup-typst@v5
         with:
           typst-version: 0.13.1
-      - if: steps.cv.outputs.build
+      - if: steps.weekly.outputs.run
         run: make cv
+
+      # Refresh parents/places.json from the Google Maps list. It reads an unofficial Google endpoint,
+      # so a failure only warns and keeps the committed file; the rest of the data still commits.
+      - if: steps.weekly.outputs.run
+        run: make parents || echo "::warning::make parents failed; kept the committed parents/places.json"
 
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
-          git add data cv/*.pdf index.html
+          git add data cv/*.pdf index.html parents/places.json
           git diff --cached --quiet || (git commit -m "Refresh data" && git pull --rebase && git push)  # pull: dinner-hub also pushes data/dinner-hub.enc.json
 
   # GitHub disables scheduled workflows after 60 days without repo activity,
