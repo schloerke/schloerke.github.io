@@ -2,6 +2,7 @@
 "title": "Parents dinner",
 "url": "https://maps.app.goo.gl/cuupXSkm871YRgEdA",
 "places": [
+{"name": "Life Time", "note": "(Gym)", "street": "9602 Main St", "town": "Fairfax", "address": "9602 Main St, Fairfax, VA 22031", "lat": 38.844858, "lng": -77.273002, "url": "https://www.google.com/maps?cid=2037095800298965003"},
 {"name": "Bear Branch Tavern", "note": "Sports bar · $$ · groups, covered patio", "street": "133 Maple Ave E", "town": "Vienna", "address": "133 Maple Ave E, Vienna, VA 22180", "lat": 38.902086, "lng": -77.263757, "url": "https://www.google.com/maps?cid=10178273407498302795"},
 {"name": "Trattoria Villagio", "note": "Italian · $$ · date night, courtyard patio", "street": "7145 Main St", "town": "Clifton", "address": "7145 Main St, Clifton, VA 20124", "lat": 38.780671, "lng": -77.386743, "url": "https://www.google.com/maps?cid=1762561282257672465"},
 {"name": "Our Mom Eugenia - Mosaic", "note": "Greek · $$ · good for groups, patio", "street": "2985 District Ave Ste 185", "town": "Fairfax", "address": "2985 District Ave Ste 185, Fairfax, VA 22031", "lat": 38.869515, "lng": -77.230891, "url": "https://www.google.com/maps?cid=9210791674558837140"},
