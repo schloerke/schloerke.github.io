@@ -2,6 +2,7 @@
 "title": "Parents dinner",
 "url": "https://maps.app.goo.gl/cuupXSkm871YRgEdA",
 "places": [
+{"name": "Zaytouna Bistro - Fairfax Courthouse", "note": "", "street": "Inside the same building as Chill Zone Cafe, 4150 Chain Bridge Rd", "town": "Fairfax", "address": "Inside the same building as Chill Zone Cafe, 4150 Chain Bridge Rd, Fairfax, VA 22030", "lat": 38.842628, "lng": -77.309297, "url": "https://www.google.com/maps?cid=352755655213082548"},
 {"name": "Life Time", "note": "(Gym)", "street": "9602 Main St", "town": "Fairfax", "address": "9602 Main St, Fairfax, VA 22031", "lat": 38.844858, "lng": -77.273002, "url": "https://www.google.com/maps?cid=2037095800298965003"},
 {"name": "Bear Branch Tavern", "note": "Sports bar · $$ · groups, covered patio", "street": "133 Maple Ave E", "town": "Vienna", "address": "133 Maple Ave E, Vienna, VA 22180", "lat": 38.902086, "lng": -77.263757, "url": "https://www.google.com/maps?cid=10178273407498302795"},
 {"name": "Trattoria Villagio", "note": "Italian · $$ · date night, courtyard patio", "street": "7145 Main St", "town": "Clifton", "address": "7145 Main St, Clifton, VA 20124", "lat": 38.780671, "lng": -77.386743, "url": "https://www.google.com/maps?cid=1762561282257672465"},
@@ -22,5 +23,5 @@
 {"name": "Andy's Pizza Fairfax", "note": "NY-style pizza · $ · slices, patio, craft beer", "street": "10408 Fairfax Blvd", "town": "Fairfax", "address": "10408 Fairfax Blvd, Fairfax, VA 22030", "lat": 38.859603, "lng": -77.304626, "url": "https://www.google.com/maps?cid=15209126903897109185"},
 {"name": "Chef Yan", "note": "Sichuan Chinese · $$", "street": "9600 Main St G", "town": "Fairfax", "address": "9600 Main St G, Fairfax, VA 22031", "lat": 38.842774, "lng": -77.274188, "url": "https://www.google.com/maps?cid=2461726902125854584"},
 {"name": "Coastal Flats", "note": "Seafood · $$–$$$", "street": "11901 Grand Commons Ave", "town": "Fairfax", "address": "11901 Grand Commons Ave, Fairfax, VA 22030", "lat": 38.85784, "lng": -77.356387, "url": "https://www.google.com/maps?cid=4033105695843167443"},
-{"name": "Ozzie's Good Eats", "note": "Steak · Italian-American · $$", "street": "11880 Grand Commons Ave", "town": "Fairfax", "address": "11880 Grand Commons Ave, Fairfax, VA 22030", "lat": 38.858393, "lng": -77.355307, "url": "https://www.google.com/maps?cid=9410569722071188039"}
+{"name": "Ozzie's Good Eats", "note": "Steak · Italian-American · $$", "street": "11880 Grand Commons Ave", "town": "Fairfax", "address": "11880 Grand Commons Ave, Fairfax, VA 22030", "lat": 38.858546, "lng": -77.355354, "url": "https://www.google.com/maps?cid=9410569722071188039"}
 ]}
